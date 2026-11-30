@@ -11,6 +11,12 @@ let mintTint = Color(red: 0.65, green: 0.94, blue: 0.77)
     }
 }
 
+/// The public pages the App Store listing also links to.
+enum AppLinks {
+    static let privacy = URL(string: "https://vols-industries.github.io/light-apps/mintlight/privacy.html")!
+    static let support = URL(string: "https://vols-industries.github.io/light-apps/support.html#mintlight")!
+}
+
 struct EditingPhoto: Identifiable { let id = UUID(); let data: Data }
 
 struct GalleryHome: View {
@@ -74,6 +80,10 @@ struct GalleryHome: View {
                         }.padding(22).frame(maxWidth: .infinity, alignment: .leading).background(.white.opacity(0.05), in: RoundedRectangle(cornerRadius: 22))
                     }
                     Label("Edits stay on your iPhone. Originals stay safe.", systemImage: "lock.shield").font(.footnote).foregroundStyle(.secondary)
+                    HStack(spacing: 18) {
+                        Link("Privacy policy", destination: AppLinks.privacy)
+                        Link("Support", destination: AppLinks.support)
+                    }.font(.footnote)
                 }.padding(20)
             }.background(Color(white: 0.035))
                 .navigationTitle("Mintlight").navigationBarTitleDisplayMode(.inline)
