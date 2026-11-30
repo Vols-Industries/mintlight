@@ -33,7 +33,7 @@ struct EditorScreen: View {
                     Button { model.undo() } label: { Image(systemName: "arrow.uturn.backward").frame(width: 44, height: 40) }.disabled(model.history.undo.isEmpty).accessibilityLabel("Undo")
                     Button { model.redo() } label: { Image(systemName: "arrow.uturn.forward").frame(width: 44, height: 40) }.disabled(model.history.redo.isEmpty).accessibilityLabel("Redo")
                     Spacer()
-                    Button { compare.toggle() } label: { Label(compare ? "Original" : "Compare", systemImage: "square.on.square").font(.subheadline.weight(.medium)).padding(.horizontal, 12).frame(height: 40).background(compare ? lumenTint.opacity(0.17) : .clear, in: Capsule()) }.accessibilityLabel("Compare original")
+                    Button { compare.toggle() } label: { Label(compare ? "Original" : "Compare", systemImage: "square.on.square").font(.subheadline.weight(.medium)).padding(.horizontal, 12).frame(height: 40).background(compare ? mintTint.opacity(0.17) : .clear, in: Capsule()) }.accessibilityLabel("Compare original")
                     Button { confirmReset = true } label: { Image(systemName: "arrow.counterclockwise").frame(width: 44, height: 40) }.disabled(model.recipe == EditRecipe()).accessibilityLabel("Reset edits")
                 }.padding(.horizontal, 10).disabled(model.saving)
 
@@ -59,8 +59,8 @@ struct EditorScreen: View {
                             Button { tool = item; compare = false } label: {
                                 VStack(spacing: 6) { Image(systemName: item.icon).font(.system(size: 21)); Text(item.rawValue).font(.caption.weight(.medium)) }
                                     .frame(maxWidth: .infinity).frame(height: 60)
-                                    .foregroundStyle(tool == item ? lumenTint : .secondary)
-                                    .background(tool == item ? lumenTint.opacity(0.09) : .clear, in: RoundedRectangle(cornerRadius: 12))
+                                    .foregroundStyle(tool == item ? mintTint : .secondary)
+                                    .background(tool == item ? mintTint.opacity(0.09) : .clear, in: RoundedRectangle(cornerRadius: 12))
                             }.accessibilityIdentifier("tool-\(item.rawValue)")
                         }
                     }
@@ -78,7 +78,7 @@ struct EditorScreen: View {
                         }.disabled(model.preview == nil || model.saving || model.rendering || (model.recipe.hasFaceEdits && model.needsFaceSelection)).accessibilityIdentifier("save-copy")
                     }
                 }
-        }.tint(lumenTint).preferredColorScheme(.dark).interactiveDismissDisabled()
+        }.tint(mintTint).preferredColorScheme(.dark).interactiveDismissDisabled()
             .task { model.load(data) }
             .sheet(item: $cropSelection) { selection in
                 CropView(image: selection.image, initialCrop: model.recipe.crop) { region in model.change { $0.crop = region; $0.points = []; $0.body = BodyReshape(); $0.legs = LegStretch() } }
@@ -136,7 +136,7 @@ struct EditorScreen: View {
                         Button { model.change { $0.filter = name } } label: {
                             VStack(spacing: 8) {
                                 RoundedRectangle(cornerRadius: 14).fill(filterColor(name).gradient).frame(width: 58, height: 48).overlay { if model.recipe.filter == name { Image(systemName: "checkmark").font(.headline).foregroundStyle(.white) } }
-                                Text(name).font(.caption).foregroundStyle(model.recipe.filter == name ? lumenTint : .white)
+                                Text(name).font(.caption).foregroundStyle(model.recipe.filter == name ? mintTint : .white)
                             }
                         }.accessibilityIdentifier("filter-\(name)")
                     }
@@ -214,7 +214,7 @@ struct EditorScreen: View {
         ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: 8) {
                 ForEach(values, id: \.self) { value in
-                    Button { selected.wrappedValue = value } label: { Text(value).font(.subheadline.weight(.medium)).padding(.horizontal, 14).padding(.vertical, 8).background(selected.wrappedValue == value ? lumenTint.opacity(0.16) : .white.opacity(0.04), in: Capsule()).foregroundStyle(selected.wrappedValue == value ? lumenTint : .secondary) }
+                    Button { selected.wrappedValue = value } label: { Text(value).font(.subheadline.weight(.medium)).padding(.horizontal, 14).padding(.vertical, 8).background(selected.wrappedValue == value ? mintTint.opacity(0.16) : .white.opacity(0.04), in: Capsule()).foregroundStyle(selected.wrappedValue == value ? mintTint : .secondary) }
                 }
             }
         }

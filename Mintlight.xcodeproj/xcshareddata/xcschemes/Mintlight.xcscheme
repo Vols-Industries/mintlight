@@ -15,10 +15,10 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "20E3224FB1FECFD2BEB5D4FE"
-               BuildableName = "LumenGallery.app"
-               BlueprintName = "LumenGallery"
-               ReferencedContainer = "container:LumenGallery.xcodeproj">
+               BlueprintIdentifier = "B4215C520AF4DA55CD43C2F4"
+               BuildableName = "Mintlight.app"
+               BlueprintName = "Mintlight"
+               ReferencedContainer = "container:Mintlight.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
       </BuildActionEntries>
@@ -32,10 +32,10 @@
       <MacroExpansion>
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "20E3224FB1FECFD2BEB5D4FE"
-            BuildableName = "LumenGallery.app"
-            BlueprintName = "LumenGallery"
-            ReferencedContainer = "container:LumenGallery.xcodeproj">
+            BlueprintIdentifier = "B4215C520AF4DA55CD43C2F4"
+            BuildableName = "Mintlight.app"
+            BlueprintName = "Mintlight"
+            ReferencedContainer = "container:Mintlight.xcodeproj">
          </BuildableReference>
       </MacroExpansion>
       <Testables>
@@ -44,10 +44,10 @@
             parallelizable = "NO">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "C5D8905B367007711ABA4D56"
-               BuildableName = "LumenGalleryTests.xctest"
-               BlueprintName = "LumenGalleryTests"
-               ReferencedContainer = "container:LumenGallery.xcodeproj">
+               BlueprintIdentifier = "5A7D7B37B78827A9E2F36F29"
+               BuildableName = "MintlightTests.xctest"
+               BlueprintName = "MintlightTests"
+               ReferencedContainer = "container:Mintlight.xcodeproj">
             </BuildableReference>
          </TestableReference>
          <TestableReference
@@ -55,10 +55,10 @@
             parallelizable = "NO">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "69067E391949E1E3E12FA972"
-               BuildableName = "LumenGalleryUITests.xctest"
-               BlueprintName = "LumenGalleryUITests"
-               ReferencedContainer = "container:LumenGallery.xcodeproj">
+               BlueprintIdentifier = "99B6029DD3DED55C3DF3FE87"
+               BuildableName = "MintlightUITests.xctest"
+               BlueprintName = "MintlightUITests"
+               ReferencedContainer = "container:Mintlight.xcodeproj">
             </BuildableReference>
          </TestableReference>
       </Testables>
@@ -79,10 +79,10 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "20E3224FB1FECFD2BEB5D4FE"
-            BuildableName = "LumenGallery.app"
-            BlueprintName = "LumenGallery"
-            ReferencedContainer = "container:LumenGallery.xcodeproj">
+            BlueprintIdentifier = "B4215C520AF4DA55CD43C2F4"
+            BuildableName = "Mintlight.app"
+            BlueprintName = "Mintlight"
+            ReferencedContainer = "container:Mintlight.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </LaunchAction>
@@ -96,10 +96,10 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "20E3224FB1FECFD2BEB5D4FE"
-            BuildableName = "LumenGallery.app"
-            BlueprintName = "LumenGallery"
-            ReferencedContainer = "container:LumenGallery.xcodeproj">
+            BlueprintIdentifier = "B4215C520AF4DA55CD43C2F4"
+            BuildableName = "Mintlight.app"
+            BlueprintName = "Mintlight"
+            ReferencedContainer = "container:Mintlight.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </ProfileAction>

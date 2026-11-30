@@ -1,12 +1,12 @@
 import SwiftUI
 import PhotosUI
 
-let lumenTint = Color(red: 0.65, green: 0.94, blue: 0.77)
+let mintTint = Color(red: 0.65, green: 0.94, blue: 0.77)
 
-@main struct LumenGalleryApp: App {
+@main struct MintlightApp: App {
     var body: some Scene {
         WindowGroup {
-            GalleryHome().tint(lumenTint).preferredColorScheme(.dark)
+            GalleryHome().tint(mintTint).preferredColorScheme(.dark)
         }
     }
 }
@@ -30,7 +30,7 @@ struct GalleryHome: View {
                             Text("Beauty, light, and a personal touch.").foregroundStyle(.secondary)
                         }
                         Spacer()
-                        Image(systemName: "camera.aperture").font(.system(size: 38, weight: .thin)).foregroundStyle(lumenTint)
+                        Image(systemName: "camera.aperture").font(.system(size: 38, weight: .thin)).foregroundStyle(mintTint)
                     }.padding(.top, 12)
 
                     PhotosPicker(selection: $selection, matching: .images, photoLibrary: .shared()) {
@@ -76,7 +76,7 @@ struct GalleryHome: View {
                     Label("Edits stay on your iPhone. Originals stay safe.", systemImage: "lock.shield").font(.footnote).foregroundStyle(.secondary)
                 }.padding(20)
             }.background(Color(white: 0.035))
-                .navigationTitle("iPic Edit").navigationBarTitleDisplayMode(.inline)
+                .navigationTitle("Mintlight").navigationBarTitleDisplayMode(.inline)
                 .overlay { if loading { ProgressView("Opening photo…").padding(24).background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 18)) } }
         }
         .onChange(of: selection) { _, item in

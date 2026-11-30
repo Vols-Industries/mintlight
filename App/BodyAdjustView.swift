@@ -78,7 +78,7 @@ struct BodyAdjustView: View {
                     ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
                     ToolbarItem(placement: .confirmationAction) { Button("Apply") { apply(model.recipe.body, model.recipe.legs); dismiss() }.disabled(model.preview == nil || model.rendering) }
                 }
-        }.preferredColorScheme(.dark).tint(lumenTint)
+        }.preferredColorScheme(.dark).tint(mintTint)
             .task {
                 var recipe = initial; recipe.rotation = 0; recipe.crop = .full; recipe.points = []
                 model.recipe = recipe
@@ -96,8 +96,8 @@ struct BodyAdjustView: View {
     private func reshapeGuide(_ size: CGSize) -> some View {
         let shape = model.recipe.body, legs = model.recipe.legs
         let top = legs.displayY(shape.y-shape.radiusY), bottom = legs.displayY(shape.y+shape.radiusY)
-        return Ellipse().stroke(lumenTint, style: StrokeStyle(lineWidth: 1.5, dash: [6,4]))
-            .background(lumenTint.opacity(0.05), in: Ellipse())
+        return Ellipse().stroke(mintTint, style: StrokeStyle(lineWidth: 1.5, dash: [6,4]))
+            .background(mintTint.opacity(0.05), in: Ellipse())
             .frame(width: shape.radiusX*size.width*2, height: (bottom-top)*size.height)
             .overlay { Image(systemName: "arrow.up.and.down.and.arrow.left.and.right").font(.title3).foregroundStyle(.white).padding(10).background(.black.opacity(0.4), in: Circle()) }
             .contentShape(Ellipse()).position(x: shape.x*size.width, y: (top+bottom)/2*size.height)
@@ -111,12 +111,12 @@ struct BodyAdjustView: View {
         let legs = model.recipe.legs
         return ZStack(alignment: .topLeading) {
             let top = legs.displayY(legs.start)*size.height, bottom = legs.displayY(legs.end)*size.height
-            Rectangle().fill(lumenTint.opacity(0.08)).frame(width: size.width, height: max(0,bottom-top)).offset(y: top).allowsHitTesting(false)
+            Rectangle().fill(mintTint.opacity(0.08)).frame(width: size.width, height: max(0,bottom-top)).offset(y: top).allowsHitTesting(false)
             ForEach(0..<2) { index in
                 HStack {
                     Text(index == 0 ? "TOP" : "BOTTOM").font(.caption2.bold()).padding(6).background(.black.opacity(0.6), in: Capsule())
-                    Rectangle().fill(lumenTint).frame(height: 1.5)
-                    Image(systemName: "arrow.up.and.down").font(.subheadline).padding(8).background(lumenTint, in: Circle()).foregroundStyle(.black)
+                    Rectangle().fill(mintTint).frame(height: 1.5)
+                    Image(systemName: "arrow.up.and.down").font(.subheadline).padding(8).background(mintTint, in: Circle()).foregroundStyle(.black)
                 }.foregroundStyle(.white).frame(width: size.width, height: 44).contentShape(Rectangle()).position(x: size.width/2, y: index == 0 ? top : bottom)
                     .gesture(DragGesture(coordinateSpace: .named("body-photo")).onChanged { value in
                         let p = min(1,max(0,value.location.y/size.height)), a = model.recipe.legs.amount

@@ -1,7 +1,7 @@
 import XCTest
 import UIKit
 import CoreImage
-@testable import LumenGallery
+@testable import Mintlight
 
 final class PhotoEngineTests: XCTestCase {
     let engine = PhotoEngine()
