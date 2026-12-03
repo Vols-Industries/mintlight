@@ -88,12 +88,16 @@ TEST_RUNNER_SCREENSHOT_DIR=/tmp/shots xcodebuild test -project Mintlight.xcodepr
   -destination 'platform=iOS Simulator,name=iPhone 18 Pro Max' -only-testing:MintlightUITests/StoreScreenshots
 ```
 
+**Screen recording.** `UITests/ReviewRecording` walks the typical flow on a real iPhone, from the Home Screen
+icon to "Saved to Photos"; XCTest records the device's screen while it runs. It is skipped unless
+`TEST_RUNNER_REVIEW_RECORDING` is set, and its header says how to prepare the phone and keep the recording.
+
 ## Layout
 
 ```
 App/        the app: gallery, editor screens, EditorModel, PhotoEngine, BodyKernels.metal
 Tests/      photo engine tests and their fixture
-UITests/    editor flows and the store screenshots
+UITests/    editor flows, the store screenshots and the screen recording flow
 media/      README pictures
 tools/      icon.swift
 project.yml
